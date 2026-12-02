@@ -3,6 +3,7 @@
 El yapımı ahşap mobilya (masa, sandalye, tabure, sallanan sandalye) atölyesi için vitrin, teklif/sipariş takibi ve yönetim paneli içeren ASP.NET Core MVC uygulaması.
 
 Canlı site: https://ysmsandalye.com.tr
+GitHub Repository: https://github.com/kaankaya34/marangoz-proje
 
 ## Özellikler
 

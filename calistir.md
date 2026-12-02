@@ -3,28 +3,20 @@
 ## 1) Gereksinimler
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download) — kontrol: `dotnet --version` (10.x görmelisiniz)
-- SQL Server (LocalDB, SQL Express veya tam sürüm) ve SQL çalıştırmak için SSMS / Azure Data Studio / `sqlcmd`
+- MySQL sunucusu (ve isteğe bağlı phpMyAdmin / `mysql` istemcisi)
 
 ## 2) Veritabanını kurun
 
 1. [db.md](./db.md) dosyasını açın.
-2. **1) Şema** ve **2) Başlangıç verisi** bölümlerindeki SQL kodlarını sırayla çalıştırın (`MarangozDb` veritabanı ve tablolar oluşur).
-3. Ardından db.md **5) Şema güncellemesi** bölümündeki betiği çalıştırın (teklif fiyatı, galeri, site ayarları vb. tabloları ekler). Alternatif: boş bir `MarangozDb` oluşturup `dotnet ef database update` çalıştırmak 1–3. adımların hepsini tek seferde yapar.
+2. **1) Veritabanı ve kullanıcı oluşturma** bölümündeki SQL'i çalıştırın (`ysmsandalye` veritabanı ve `ysm_app` kullanıcısı).
+3. Proje klasöründe `dotnet tool restore` ve `dotnet ef database update` çalıştırın (tablolar oluşur). Kategoriler ve örnek ürünler uygulama ilk açıldığında kendiliğinden eklenir.
 
 ## 3) Bağlantı dizesini ayarlayın
 
-[appsettings.json](./appsettings.json) içindeki `ConnectionStrings:DefaultConnection` değerini kendi SQL Server'ınıza göre düzenleyin.
-
-Varsayılan (LocalDB):
+[appsettings.json](./appsettings.json) içindeki `ConnectionStrings:DefaultConnection` değerini kendi MySQL sunucunuza göre düzenleyin (şifreyi user-secrets ile verin, bkz. db.md 6):
 
 ```
-Server=(localdb)\\MSSQLLocalDB;Database=MarangozDb;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true
-```
-
-SQL Express kullanıyorsanız:
-
-```
-Server=.\\SQLEXPRESS;Database=MarangozDb;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true
+Server=127.0.0.1;Port=3306;Database=ysmsandalye;User=ysm_app;Password=SIFRE;
 ```
 
 Aynı dosyada `Site` bölümünden **sipariş telefonunu**, e-postayı ve adresi de değiştirin (`OrderPhone`, `Email`, `Address`).
@@ -59,7 +51,7 @@ Uygulama açılırken veritabanında Admin yoksa otomatik oluşturur. Geliştirm
 Giriş yaptıktan sonra:
 
 1. Sağ üstteki menüden **Yönetim Paneli**'ne girin (`/Panel`).
-2. **Kategoriler** ekranında kategorileri kontrol edin (db.md ile 4 tane eklenmişti).
+2. **Kategoriler** ekranında kategorileri kontrol edin (ilk açılışta 4 tane eklenir).
 3. **Ürünler → Yeni Ürün** ile ürün ekleyin.
 4. **Kullanıcılar → Kullanıcı Ekle** ile Yönetici (Manager) hesapları açın.
 
@@ -86,9 +78,8 @@ Giriş yaptıktan sonra:
 
 | Sorun | Çözüm |
 |-------|-------|
-| `Cannot open database "MarangozDb"` / `Invalid object name 'Users'` | db.md SQL'i çalıştırılmamış veya bağlantı dizesi yanlış. |
+| `Unable to connect` / `Unknown database 'ysmsandalye'` / `Table 'ysmsandalye.Users' doesn't exist` | MySQL çalışmıyor, veritabanı açılmamış, `dotnet ef database update` çalıştırılmamış veya bağlantı dizesi yanlış. |
 | Konsolda "Admin hesabı oluşturulmadı" uyarısı | `Seed:AdminEmail` / `Seed:AdminPassword` ayarlanmamış (Production ortamında bu normaldir, user-secrets ile verin). |
-| LocalDB bulunamadı | `sqllocaldb start MSSQLLocalDB` çalıştırın veya SQL Express bağlantı dizesini kullanın. |
 | Port zaten kullanımda | `Properties\launchSettings.json` içindeki portu değiştirin. |
 | Görsel yüklenmiyor | Yalnızca jpg/png/webp ve en fazla 5 MB kabul edilir. |
 

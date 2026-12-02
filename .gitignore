@@ -1,5 +1,8 @@
 appsettings.json
 appsettings.Development.json
+appsettings.Production.json
 calistir.md
 sunucu.md
 App_Data/
+bin/
+obj/

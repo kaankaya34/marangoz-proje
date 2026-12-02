@@ -61,12 +61,10 @@ Views/         Razor görünümleri
 wwwroot/       Statik dosyalar ve herkese açık yüklemeler
 ```
 
-## Dağıtım ve işletim
 
-Sunucu mimarisi, servis yönetimi, yedekleme ve sorun giderme için [sunucu.md](./sunucu.md).
 
 ## Dokümanlar
 
 - [calistir.md](./calistir.md) – yerelde çalıştırma rehberi
 - [db.md](./db.md) – veritabanı kurulumu, migration, yedekleme
-- [sunucu.md](./sunucu.md) – sunucu işletimi
+
